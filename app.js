@@ -9,6 +9,65 @@
     return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
   }
 
+  const TARGET_EMAIL = 'lapradehocmas@gmail.com';
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/' + TARGET_EMAIL;
+
+  function buildMailtoHref(subject, lines) {
+    return (
+      'mailto:' + TARGET_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\n'))
+    );
+  }
+
+  function buildMailtoFallbackHtml(mailtoHref, sentOk) {
+    const statusNote = sentOk
+      ? '<span style="color: #059669; font-weight: 600;">Thông tin đã được gửi trực tiếp tới ' + TARGET_EMAIL + '.</span>'
+      : '<span style="color: #b45309; font-weight: 600;">Đã ghi nhận thông tin. Nếu cần gửi gấp, bạn có thể bấm nút bên dưới để gửi qua Gmail:</span>';
+    return (
+      '<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.08);">' +
+        '<div style="font-size: 13px; margin-bottom: 8px;">' + statusNote + '</div>' +
+        '<a href="' + escapeHtml(mailtoHref) + '" class="btn btn-outline" style="font-size: 13px; padding: 6px 12px;">Gửi qua Gmail (dự phòng)</a>' +
+      '</div>'
+    );
+  }
+
+  async function submitToFormSubmit(form, payload) {
+    const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : '';
+    const originalDisabled = submitBtn ? submitBtn.disabled : false;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang gửi...';
+    }
+
+    try {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(Object.assign({
+          _template: 'table',
+          _captcha: 'false'
+        }, payload))
+      });
+
+      if (!res.ok) return false;
+      const data = await res.json().catch(function () { return null; });
+      return !data || data.success === true || data.success === 'true';
+    } catch (err) {
+      return false;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = originalDisabled;
+        submitBtn.textContent = originalText;
+      }
+    }
+  }
+
   /* ------------------------------------------------------------------------
      1. Mobile Navigation Toggle (All Pages)
      ------------------------------------------------------------------------ */
@@ -69,7 +128,7 @@
   const closeModalBtns = document.querySelectorAll('[data-close-modal]');
 
   if (consultForm && consultModal) {
-    consultForm.addEventListener('submit', function (e) {
+    consultForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       const name = document.getElementById('nw-name').value.trim();
       const phone = document.getElementById('nw-phone').value.trim();
@@ -77,30 +136,45 @@
       const pkg = document.getElementById('nw-package').value;
       const note = document.getElementById('nw-note').value.trim();
 
+      const mailSubject = '[NovaWeb] Yêu cầu tư vấn mới từ ' + name + ' (' + pkg + ')';
+      const bodyLines = [
+        'Chào NovaWeb Studio,',
+        '',
+        'Tôi muốn đăng ký tư vấn thiết kế Website & Tự động hóa đơn hàng trong 48h:',
+        '- Họ và tên: ' + name,
+        '- Số điện thoại / Zalo: ' + phone,
+        '- Tên Shop / Ngành nghề: ' + business,
+        '- Gói dịch vụ quan tâm: ' + pkg,
+        '- Yêu cầu thêm: ' + (note || 'Tư vấn chi tiết theo mẫu demo'),
+        '',
+        'Mong nhận được phản hồi sớm!'
+      ];
+
+      const sentOk = await submitToFormSubmit(consultForm, {
+        _subject: mailSubject,
+        'Nguồn form': 'NovaWeb Studio - Trang chủ',
+        'Họ và tên': name,
+        'Số điện thoại / Zalo': phone,
+        'Tên Shop / Ngành nghề': business,
+        'Gói dịch vụ quan tâm': pkg,
+        'Yêu cầu thêm': note || 'Không có'
+      });
+
       if (modalSummary) {
+        const statusHtml = sentOk
+          ? '<div style="margin-top:8px; color:#059669; font-weight:600;">Đã gửi thông báo trực tiếp tới ' + TARGET_EMAIL + '.</div>'
+          : '<div style="margin-top:8px; color:#b45309; font-weight:600;">Bạn có thể bấm nút bên dưới để gửi nhanh qua Gmail.</div>';
+
         modalSummary.innerHTML =
           '<div><strong>Khách hàng:</strong> ' + escapeHtml(name) + ' (' + escapeHtml(phone) + ')</div>' +
           '<div><strong>Ngành hàng / Shop:</strong> ' + escapeHtml(business) + '</div>' +
           '<div><strong>Gói quan tâm:</strong> ' + escapeHtml(pkg) + '</div>' +
-          (note ? '<div><strong>Ghi chú:</strong> ' + escapeHtml(note) + '</div>' : '');
+          (note ? '<div><strong>Ghi chú:</strong> ' + escapeHtml(note) + '</div>' : '') +
+          statusHtml;
       }
 
       if (gmailBtn) {
-        const subject = encodeURIComponent('[NovaWeb Tư Vấn] ' + business + ' - ' + pkg);
-        const bodyLines = [
-          'Chào NovaWeb Studio,',
-          '',
-          'Tôi muốn đăng ký tư vấn thiết kế Website & Tự động hóa đơn hàng trong 48h:',
-          '- Họ và tên: ' + name,
-          '- Số điện thoại / Zalo: ' + phone,
-          '- Tên Shop / Ngành nghề: ' + business,
-          '- Gói dịch vụ quan tâm: ' + pkg,
-          '- Yêu cầu thêm: ' + (note || 'Tư vấn chi tiết theo mẫu demo'),
-          '',
-          'Mong nhận được phản hồi sớm!'
-        ];
-        const body = encodeURIComponent(bodyLines.join('\n'));
-        gmailBtn.setAttribute('href', 'mailto:lapradehocmas@gmail.com?subject=' + subject + '&body=' + body);
+        gmailBtn.setAttribute('href', buildMailtoHref(mailSubject, bodyLines));
       }
 
       consultModal.classList.add('active');
@@ -158,7 +232,7 @@
   const spaConfirm = document.getElementById('spa-confirm-banner');
   const spaConfirmText = document.getElementById('spa-confirm-text');
   if (spaForm && spaConfirm && spaConfirmText) {
-    spaForm.addEventListener('submit', function (e) {
+    spaForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       const name = document.getElementById('spa-name').value.trim();
       const phone = document.getElementById('spa-phone').value.trim();
@@ -167,12 +241,35 @@
       const time = document.getElementById('spa-time').value;
       const code = 'LUM-' + Math.floor(1000 + Math.random() * 9000);
 
+      const mailSubject = '[Demo Spa] Đặt lịch từ ' + name + ' (' + code + ')';
+      const mailtoHref = buildMailtoHref(mailSubject, [
+        'Đặt lịch Lumiére Spa & Clinic:',
+        '- Mã đặt lịch: ' + code,
+        '- Khách hàng: ' + name,
+        '- Số điện thoại: ' + phone,
+        '- Dịch vụ: ' + service,
+        '- Ngày hẹn: ' + date,
+        '- Giờ hẹn: ' + time
+      ]);
+
+      const sentOk = await submitToFormSubmit(spaForm, {
+        _subject: mailSubject,
+        'Nguồn form': 'Demo Lumiére Spa & Clinic',
+        'Mã đặt lịch': code,
+        'Họ và tên': name,
+        'Số điện thoại': phone,
+        'Dịch vụ': service,
+        'Ngày hẹn': date,
+        'Giờ hẹn': time
+      });
+
       spaConfirmText.innerHTML =
         'Mã đặt lịch: <strong>' + code + '</strong><br>' +
         'Khách hàng: <strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(phone) + ')<br>' +
         'Dịch vụ: <strong>' + escapeHtml(service) + '</strong> — Thời gian: <strong>' +
         escapeHtml(date) + ' lúc ' + escapeHtml(time) + '</strong>.<br>' +
-        'Chuyên viên Lumiére sẽ nhắn Zalo xác nhận trước giờ hẹn 30 phút.';
+        'Chuyên viên Lumiére sẽ nhắn Zalo xác nhận trước giờ hẹn 30 phút.' +
+        buildMailtoFallbackHtml(mailtoHref, sentOk);
 
       spaConfirm.classList.add('active');
       spaForm.reset();
@@ -283,7 +380,7 @@
     renderCart();
 
     if (cafeOrderForm && cafeConfirm && cafeConfirmText) {
-      cafeOrderForm.addEventListener('submit', function (e) {
+      cafeOrderForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const name = document.getElementById('cafe-name').value.trim();
         const phone = document.getElementById('cafe-phone').value.trim();
@@ -296,12 +393,36 @@
           : 'Chỉ đặt bàn trước';
         const code = 'PHO-' + Math.floor(1000 + Math.random() * 9000);
 
+        const mailSubject = '[Demo Cafe] Đơn hàng mới từ ' + name + ' (' + code + ')';
+        const mailtoHref = buildMailtoHref(mailSubject, [
+          'Đơn hàng Phố Cà Phê & Bakery:',
+          '- Mã đơn: ' + code + ' (' + mode + ')',
+          '- Khách hàng: ' + name,
+          '- Số điện thoại: ' + phone,
+          '- Chi tiết món: ' + itemsText,
+          '- Tổng thanh toán: ' + formatVND(total),
+          '- Ghi chú: ' + (note || 'Không có')
+        ]);
+
+        const sentOk = await submitToFormSubmit(cafeOrderForm, {
+          _subject: mailSubject,
+          'Nguồn form': 'Demo Phố Cà Phê & Bakery',
+          'Mã đơn': code,
+          'Hình thức': mode,
+          'Khách hàng': name,
+          'Số điện thoại': phone,
+          'Chi tiết món': itemsText,
+          'Tổng thanh toán': formatVND(total),
+          'Ghi chú': note || 'Không có'
+        });
+
         cafeConfirmText.innerHTML =
           'Mã đơn: <strong>' + code + '</strong> (' + escapeHtml(mode) + ')<br>' +
           'Khách hàng: <strong>' + escapeHtml(name) + '</strong> — ' + escapeHtml(phone) + '<br>' +
           'Chi tiết: <strong>' + escapeHtml(itemsText) + '</strong><br>' +
           'Tổng thanh toán: <strong>' + formatVND(total) + '</strong>' +
-          (note ? '<br>Ghi chú: ' + escapeHtml(note) : '');
+          (note ? '<br>Ghi chú: ' + escapeHtml(note) : '') +
+          buildMailtoFallbackHtml(mailtoHref, sentOk);
 
         cafeConfirm.classList.add('active');
         cart = [];
@@ -384,18 +505,37 @@
   const bdsConfirm = document.getElementById('bds-confirm-banner');
   const bdsConfirmText = document.getElementById('bds-confirm-text');
   if (bdsForm && bdsConfirm && bdsConfirmText) {
-    bdsForm.addEventListener('submit', function (e) {
+    bdsForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       const name = document.getElementById('bds-name').value.trim();
       const phone = document.getElementById('bds-phone').value.trim();
       const project = document.getElementById('bds-project').value.trim() || 'Tất cả dự án phù hợp';
       const date = document.getElementById('bds-date').value;
 
+      const mailSubject = '[Demo BĐS] Yêu cầu tư vấn từ ' + name;
+      const mailtoHref = buildMailtoHref(mailSubject, [
+        'Yêu cầu tư vấn An Cư Homes:',
+        '- Khách hàng: ' + name,
+        '- Số điện thoại: ' + phone,
+        '- Sản phẩm quan tâm: ' + project,
+        '- Lịch hẹn xem nhà dự kiến: ' + (date || 'Chưa chọn')
+      ]);
+
+      const sentOk = await submitToFormSubmit(bdsForm, {
+        _subject: mailSubject,
+        'Nguồn form': 'Demo An Cư Homes (BĐS)',
+        'Họ và tên': name,
+        'Số điện thoại': phone,
+        'Sản phẩm quan tâm': project,
+        'Lịch hẹn xem nhà': date || 'Chưa chọn'
+      });
+
       bdsConfirmText.innerHTML =
         'Chuyên viên An Cư Homes đã tiếp nhận yêu cầu của <strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(phone) + ').<br>' +
         'Sản phẩm quan tâm: <strong>' + escapeHtml(project) + '</strong><br>' +
         (date ? 'Lịch hẹn xem nhà dự kiến: <strong>' + escapeHtml(date) + '</strong>.<br>' : '') +
-        'Bảng giá chi tiết PDF & mặt bằng căn hộ đang được gửi qua Zalo của bạn.';
+        'Bảng giá chi tiết PDF & mặt bằng căn hộ đang được gửi qua Zalo của bạn.' +
+        buildMailtoFallbackHtml(mailtoHref, sentOk);
 
       bdsConfirm.classList.add('active');
       bdsForm.reset();
