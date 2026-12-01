@@ -559,6 +559,97 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     6. Digital Products Page (san-pham-so.html)
+     ------------------------------------------------------------------------ */
+  const dpProductSelect = document.getElementById('dp-product');
+  document.querySelectorAll('[data-select-digital-product]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const prod = btn.getAttribute('data-select-digital-product');
+      if (dpProductSelect && prod) {
+        dpProductSelect.value = prod;
+      }
+      const target = document.getElementById('dat-mua');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const dpForm = document.getElementById('dp-order-form');
+  const dpModal = document.getElementById('dp-modal');
+  const dpModalSummary = document.getElementById('dp-modal-summary');
+  const dpGmailBtn = document.getElementById('dp-gmail-btn');
+  const closeDpModalBtns = document.querySelectorAll('[data-close-dp-modal]');
+
+  if (dpForm && dpModal) {
+    dpForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const product = document.getElementById('dp-product').value;
+      const name = document.getElementById('dp-name').value.trim();
+      const email = document.getElementById('dp-email').value.trim();
+      const phone = document.getElementById('dp-phone').value.trim();
+      const note = document.getElementById('dp-note').value.trim();
+
+      const mailSubject = '[NovaWeb Sản phẩm số] Đơn mua ' + product + ' - ' + name;
+      const bodyLines = [
+        'Chào NovaWeb Studio,',
+        '',
+        'Tôi muốn đặt mua Sản phẩm số:',
+        '- Sản phẩm: ' + product,
+        '- Họ và tên: ' + name,
+        '- Email nhận file: ' + email,
+        '- Số điện thoại / Zalo: ' + phone,
+        '- Ghi chú / Ngành hàng: ' + (note || 'Không có'),
+        '',
+        'Vui lòng gửi hướng dẫn thanh toán và link tải file cho tôi nhé!'
+      ];
+
+      const sentOk = await submitToFormSubmit(dpForm, {
+        _subject: mailSubject,
+        'Nguồn form': 'NovaWeb Studio - Trang Sản phẩm số',
+        'Sản phẩm đặt mua': product,
+        'Họ và tên': name,
+        'Email nhận file': email,
+        'Số điện thoại / Zalo': phone,
+        'Ghi chú': note || 'Không có'
+      });
+
+      if (dpModalSummary) {
+        const statusHtml = sentOk
+          ? '<div style="margin-top:8px; color:#059669; font-weight:600;">Đơn đặt mua đã được gửi trực tiếp tới ' + TARGET_EMAIL + '.</div>'
+          : '<div style="margin-top:8px; color:#b45309; font-weight:600;">Bạn có thể bấm nút bên dưới để gửi nhanh xác nhận qua Gmail.</div>';
+
+        dpModalSummary.innerHTML =
+          '<div><strong>Sản phẩm:</strong> ' + escapeHtml(product) + '</div>' +
+          '<div><strong>Khách hàng:</strong> ' + escapeHtml(name) + ' (' + escapeHtml(phone) + ')</div>' +
+          '<div><strong>Email nhận file:</strong> ' + escapeHtml(email) + '</div>' +
+          (note ? '<div><strong>Ghi chú:</strong> ' + escapeHtml(note) + '</div>' : '') +
+          statusHtml;
+      }
+
+      if (dpGmailBtn) {
+        dpGmailBtn.setAttribute('href', buildMailtoHref(mailSubject, bodyLines));
+      }
+
+      dpModal.classList.add('active');
+      dpModal.setAttribute('aria-hidden', 'false');
+      dpForm.reset();
+    });
+
+    closeDpModalBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        dpModal.classList.remove('active');
+        dpModal.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    dpModal.addEventListener('click', function (e) {
+      if (e.target === dpModal) {
+        dpModal.classList.remove('active');
+        dpModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
