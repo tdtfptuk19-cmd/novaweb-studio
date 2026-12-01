@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiệm Cà Phê Cà Pháo — Menu Lễ Hội &amp; Đặt Nước Số Lượng Lớn | NovaWeb Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="theme-cafe" data-brand-name="Tiệm Cà Phê Cà Pháo" data-brand-code="CAPHAO">
+
+  <!-- Return to NovaWeb Topbar -->
+  <div class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <div class="demo-topbar-note">
+        <span>Bản Demo thiết kế riêng cho <strong>Tiệm Cà Phê Cà Pháo</strong> — thực hiện bởi NovaWeb Studio</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <a href="../index.html" class="demo-back-link">&larr; Trang chủ NovaWeb</a>
+        <a href="../index.html#tu-van" class="demo-back-link" style="background: #10b981; border-color: #34d399; color: #052e16;">Nhận bàn giao trang này &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cafe Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="ca-phe-ca-phao.html" class="brand">
+        <span class="brand-mark" style="background: linear-gradient(135deg, #991b1b, #b45309);" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          </svg>
+        </span>
+        <span>Tiệm Cà Phê Cà Pháo</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a href="#thuc-don">Menu Lễ Hội</a>
+        <a href="#chi-nhanh">2 Cơ sở</a>
+        <a href="#gio-hang-dat-ban">Giỏ hàng (<span id="cafe-cart-count">1</span>)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#gio-hang-dat-ban" class="btn btn-primary btn-sm">Đặt món / Đặt nhóm</a>
+        <button class="mobile-toggle" data-mobile-toggle aria-label="Mở menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cafe Hero -->
+  <section class="section-sm" style="background: radial-gradient(circle at 85% 15%, rgba(180, 83, 9, 0.14), transparent 45%), var(--bg-page);">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" style="color: var(--primary);">
+          <span class="hero-badge-dot" style="background: #b91c1c;"></span>
+          <span>Thảo Điền (Q.2 cũ) &amp; Nguyễn Thông (Xuân Hoà), TP.HCM</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(30px, 4vw, 44px);">
+          Tiệm Cà Phê Cà Pháo — <span>Hương Vị Lễ Hội</span> &amp; Đặt Nước Số Lượng Lớn
+        </h1>
+        <p class="hero-desc">
+          Thưởng thức Cacao Giáng Sinh marshmallow nướng, Bánh cây thông phủ tuyết, hộp quà bánh hương quế cùng trà trái cây &amp; cà phê phục vụ đơn văn phòng, sự kiện.
+        </p>
+        <div class="hero-cta">
+          <a href="#thuc-don" class="btn btn-primary btn-lg">Xem Menu Lễ Hội</a>
+          <a href="#gio-hang-dat-ban" class="btn btn-outline btn-lg">Đặt đơn số lượng lớn</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 18px; background: #fff;">
+        <svg viewBox="0 0 440 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="440" height="250" rx="16" fill="#FDF8F3" />
+          <circle cx="135" cy="125" r="76" fill="#FEE2E2" />
+          <circle cx="315" cy="125" r="68" fill="#ECFDF5" />
+          <!-- Cocoa Cup -->
+          <rect x="95" y="92" width="80" height="70" rx="14" fill="#5C3A21" />
+          <path d="M175 106h14a14 14 0 0 1 0 28h-14" fill="none" stroke="#5C3A21" stroke-width="8" />
+          <ellipse cx="135" cy="92" rx="40" ry="10" fill="#92400E" />
+          <!-- Marshmallows -->
+          <rect x="112" y="76" width="18" height="14" rx="4" fill="#FFFBEB" stroke="#D97706" />
+          <rect x="136" y="74" width="18" height="14" rx="4" fill="#FFFBEB" stroke="#D97706" />
+          <!-- Christmas Tree Cake -->
+          <polygon points="315,62 275,152 355,152" fill="#15803D" />
+          <polygon points="315,62 292,102 338,102" fill="#FFFFFF" opacity="0.88" />
+          <circle cx="315" cy="56" r="6" fill="#F59E0B" />
+          <text x="108" y="212" fill="#2F1E1A" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">Cacao Giáng Sinh &amp; Bánh Cây Thông Phủ Tuyết</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu + Mini Cart Split -->
+  <section id="thuc-don" class="section-sm">
+    <div class="container">
+      <div class="filter-bar" style="justify-content: flex-start;">
+        <button type="button" class="filter-pill active" data-cafe-filter="all">Tất cả món</button>
+        <button type="button" class="filter-pill" data-cafe-filter="le-hoi">Món mùa lễ hội</button>
+        <button type="button" class="filter-pill" data-cafe-filter="banh-qua">Bánh &amp; Hộp quà</button>
+        <button type="button" class="filter-pill" data-cafe-filter="so-luong-lon">Đặt số lượng lớn</button>
+      </div>
+
+      <div class="cafe-layout">
+        <!-- Menu Grid -->
+        <div class="grid-2">
+          <article class="card" data-cafe-category="le-hoi">
+            <span class="demo-tag">Mùa lễ hội • Best Seller</span>
+            <h3 class="card-title">Cacao Giáng Sinh</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Cacao nóng hoặc đá béo thơm phủ marshmallow nướng, vụn bánh Oreo giòn và dâu sấy chua ngọt.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">58.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="cp1" data-item-name="Cacao Giáng Sinh" data-item-price="58000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="banh-qua">
+            <span class="demo-tag">Bánh lễ hội</span>
+            <h3 class="card-title">Bánh Cây Thông Phủ Tuyết</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Cốt bánh mềm ẩm tạo hình cây thông Giáng Sinh, phủ lớp kem tuyết mịn nhẹ vừa miệng.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">65.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="cp2" data-item-name="Bánh Cây Thông Phủ Tuyết" data-item-price="65000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="banh-qua">
+            <span class="demo-tag">Hộp quà tặng</span>
+            <h3 class="card-title">Bánh Ngọt Lễ Hội Hương Quế (Hộp Quà)</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Hộp quà bánh nướng thơm dịu hương quế ấm áp, thích hợp làm quà tặng đồng nghiệp và người thân.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">149.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="cp3" data-item-name="Bánh Ngọt Lễ Hội Hương Quế (Hộp Quà)" data-item-price="149000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="so-luong-lon">
+            <span class="demo-tag">Trà &amp; Cà phê • Đơn lẻ / Nhóm</span>
+            <h3 class="card-title">Trà Trái Cây Nhiệt Đới</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Trà ủ tươi kết hợp trái cây thanh mát, đóng ly tiện lợi giao nhanh từ CS1 Thảo Điền &amp; CS2 Nguyễn Thông.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">48.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="cp4" data-item-name="Trà Trái Cây Nhiệt Đới" data-item-price="48000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="so-luong-lon">
+            <span class="demo-tag">Đặt số lượng lớn • 10 Ly</span>
+            <h3 class="card-title">Combo 10 Ly Trà Trái Cây &amp; Cà Phê</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Gói đặt nước văn phòng / họp nhóm 10 ly tự chọn vị Trà trái cây &amp; Cà phê, đóng gói giữ nhiệt gọn gàng.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">420.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="cp5" data-item-name="Combo 10 Ly Trà Trái Cây & Cà Phê" data-item-price="420000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="so-luong-lon">
+            <span class="demo-tag">Đặt số lượng lớn • 20 Ly</span>
+            <h3 class="card-title">Combo Sự Kiện 20 Ly Cà Phê &amp; Trà</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Phù hợp tiệc công ty, workshop, sinh nhật — chuẩn bị đúng giờ và giao tận nơi từ 2 cơ sở TP.HCM.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">790.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="cp6" data-item-name="Combo Sự Kiện 20 Ly Cà Phê & Trà" data-item-price="790000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mini Cart & Order Form -->
+        <aside id="gio-hang-dat-ban" class="cart-panel">
+          <h3 style="font-size: 20px; margin-bottom: 4px;">Giỏ hàng Cà Pháo</h3>
+          <p style="font-size: 13.5px; color: var(--text-muted);">Hỗ trợ đặt món lẻ &amp; đặt nước số lượng lớn</p>
+
+          <div id="cafe-cart-items" class="cart-items" data-default-id="cp1" data-default-name="Cacao Giáng Sinh" data-default-price="58000"></div>
+
+          <div class="cart-total-row">
+            <span>Tổng cộng</span>
+            <span id="cafe-cart-total" style="color: var(--primary);">58.000đ</span>
+          </div>
+
+          <form id="cafe-order-form" style="display:flex; flex-direction:column; gap:12px; margin-top: 8px;">
+            <div class="form-group">
+              <label for="cafe-name" class="form-label">Tên khách hàng / Công ty *</label>
+              <input id="cafe-name" type="text" class="form-control" placeholder="Ví dụ: Minh Khang" required />
+            </div>
+            <div class="form-group">
+              <label for="cafe-phone" class="form-label">Số điện thoại *</label>
+              <input id="cafe-phone" type="tel" class="form-control" placeholder="0366 412 755" required />
+            </div>
+            <div class="form-group">
+              <label for="cafe-mode" class="form-label">Chọn cơ sở / Hình thức</label>
+              <select id="cafe-mode" class="form-control">
+                <option value="Giao từ CS1: 28 Thảo Điền (0366.412.755)">Giao từ CS1: 28 Thảo Điền, P. An Khánh</option>
+                <option value="Giao từ CS2: 27B Nguyễn Thông (0387.540.271)">Giao từ CS2: 27B Nguyễn Thông, P. Xuân Hoà</option>
+                <option value="Đến quán lấy tại CS1 Thảo Điền">Đến quán lấy tại CS1 Thảo Điền</option>
+                <option value="Đến quán lấy tại CS2 Nguyễn Thông">Đến quán lấy tại CS2 Nguyễn Thông</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cafe-note" class="form-label">Địa chỉ giao / Ghi chú số lượng &amp; giờ nhận</label>
+              <input id="cafe-note" type="text" class="form-control" placeholder="Ví dụ: Giao 14h, 5 cà phê sữa + 5 trà trái cây" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Xác nhận đặt món / đặt số lượng lớn</button>
+          </form>
+
+          <div id="cafe-confirm-banner" class="confirm-banner" role="status">
+            <h4>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Đã tiếp nhận đơn tại Tiệm Cà Phê Cà Pháo!
+            </h4>
+            <p id="cafe-confirm-text" style="font-size: 14px; color: var(--text-main);"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section id="chi-nhanh" class="section-sm" style="background: var(--bg-muted);">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <span class="demo-tag">Cơ sở 1</span>
+          <h3 class="card-title">28 Thảo Điền, P. An Khánh (Q.2 cũ), TP.HCM</h3>
+          <p class="card-desc">Hotline CS1: <a href="tel:0366412755" style="color:var(--primary); font-weight:700;">0366.412.755</a></p>
+        </div>
+        <div class="card">
+          <span class="demo-tag">Cơ sở 2</span>
+          <h3 class="card-title">27B Nguyễn Thông, P. Xuân Hoà, TP.HCM</h3>
+          <p class="card-desc">Hotline CS2: <a href="tel:0387540271" style="color:var(--primary); font-weight:700;">0387.540.271</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span><strong>Tiệm Cà Phê Cà Pháo</strong> — CS1: 28 Thảo Điền (0366.412.755) • CS2: 27B Nguyễn Thông (0387.540.271)</span>
+      <a href="../index.html#tu-van" style="color:#fff; font-weight:600;">Thiết kế bởi NovaWeb Studio &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

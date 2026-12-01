@@ -234,16 +234,18 @@
   if (spaForm && spaConfirm && spaConfirmText) {
     spaForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+      const brandName = document.body.getAttribute('data-brand-name') || 'Lumiére Spa & Clinic';
+      const brandCode = document.body.getAttribute('data-brand-code') || 'LUM';
       const name = document.getElementById('spa-name').value.trim();
       const phone = document.getElementById('spa-phone').value.trim();
       const service = document.getElementById('spa-service').value;
       const date = document.getElementById('spa-date').value;
       const time = document.getElementById('spa-time').value;
-      const code = 'LUM-' + Math.floor(1000 + Math.random() * 9000);
+      const code = brandCode + '-' + Math.floor(1000 + Math.random() * 9000);
 
-      const mailSubject = '[Demo Spa] Đặt lịch từ ' + name + ' (' + code + ')';
+      const mailSubject = '[' + brandName + '] Đặt lịch từ ' + name + ' (' + code + ')';
       const mailtoHref = buildMailtoHref(mailSubject, [
-        'Đặt lịch Lumiére Spa & Clinic:',
+        'Đặt lịch ' + brandName + ':',
         '- Mã đặt lịch: ' + code,
         '- Khách hàng: ' + name,
         '- Số điện thoại: ' + phone,
@@ -254,7 +256,7 @@
 
       const sentOk = await submitToFormSubmit(spaForm, {
         _subject: mailSubject,
-        'Nguồn form': 'Demo Lumiére Spa & Clinic',
+        'Nguồn form': brandName,
         'Mã đặt lịch': code,
         'Họ và tên': name,
         'Số điện thoại': phone,
@@ -268,7 +270,7 @@
         'Khách hàng: <strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(phone) + ')<br>' +
         'Dịch vụ: <strong>' + escapeHtml(service) + '</strong> — Thời gian: <strong>' +
         escapeHtml(date) + ' lúc ' + escapeHtml(time) + '</strong>.<br>' +
-        'Chuyên viên Lumiére sẽ nhắn Zalo xác nhận trước giờ hẹn 30 phút.' +
+        'Chuyên viên ' + escapeHtml(brandName) + ' sẽ nhắn Zalo xác nhận trước giờ hẹn 30 phút.' +
         buildMailtoFallbackHtml(mailtoHref, sentOk);
 
       spaConfirm.classList.add('active');
@@ -303,9 +305,22 @@
   const cafeConfirmText = document.getElementById('cafe-confirm-text');
 
   if (cartContainer && cartTotalEl) {
-    let cart = [
-      { id: 'c1', name: 'Bạc Xỉu Kem Muối', price: 45000, qty: 1 }
-    ];
+    const defaultItemAttr = cartContainer.getAttribute('data-default-item');
+    let cart = [];
+    if (defaultItemAttr === 'none') {
+      cart = [];
+    } else if (cartContainer.hasAttribute('data-default-id')) {
+      cart = [{
+        id: cartContainer.getAttribute('data-default-id'),
+        name: cartContainer.getAttribute('data-default-name') || 'Món nổi bật',
+        price: parseInt(cartContainer.getAttribute('data-default-price'), 10) || 0,
+        qty: 1
+      }];
+    } else {
+      cart = [
+        { id: 'c1', name: 'Bạc Xỉu Kem Muối', price: 45000, qty: 1 }
+      ];
+    }
 
     function renderCart() {
       if (cart.length === 0) {
@@ -382,6 +397,8 @@
     if (cafeOrderForm && cafeConfirm && cafeConfirmText) {
       cafeOrderForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        const brandName = document.body.getAttribute('data-brand-name') || 'Phố Cà Phê & Bakery';
+        const brandCode = document.body.getAttribute('data-brand-code') || 'PHO';
         const name = document.getElementById('cafe-name').value.trim();
         const phone = document.getElementById('cafe-phone').value.trim();
         const mode = document.getElementById('cafe-mode').value;
@@ -391,11 +408,11 @@
         const itemsText = cart.length > 0
           ? cart.map(function (i) { return i.name + ' x' + i.qty; }).join(', ')
           : 'Chỉ đặt bàn trước';
-        const code = 'PHO-' + Math.floor(1000 + Math.random() * 9000);
+        const code = brandCode + '-' + Math.floor(1000 + Math.random() * 9000);
 
-        const mailSubject = '[Demo Cafe] Đơn hàng mới từ ' + name + ' (' + code + ')';
+        const mailSubject = '[' + brandName + '] Đơn hàng mới từ ' + name + ' (' + code + ')';
         const mailtoHref = buildMailtoHref(mailSubject, [
-          'Đơn hàng Phố Cà Phê & Bakery:',
+          'Đơn hàng ' + brandName + ':',
           '- Mã đơn: ' + code + ' (' + mode + ')',
           '- Khách hàng: ' + name,
           '- Số điện thoại: ' + phone,
@@ -406,7 +423,7 @@
 
         const sentOk = await submitToFormSubmit(cafeOrderForm, {
           _subject: mailSubject,
-          'Nguồn form': 'Demo Phố Cà Phê & Bakery',
+          'Nguồn form': brandName,
           'Mã đơn': code,
           'Hình thức': mode,
           'Khách hàng': name,
