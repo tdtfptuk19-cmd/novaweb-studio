@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phố Cà Phê &amp; Bakery — Demo Website F&amp;B | NovaWeb Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-cafe">
+
+  <!-- Return to NovaWeb Topbar -->
+  <div class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <a href="index.html" class="demo-back-link">
+        &larr; Quay lại NovaWeb Studio
+      </a>
+      <div class="demo-topbar-note">
+        <span>Mẫu Demo 02: <strong>Phố Cà Phê &amp; Bakery</strong> (Giỏ hàng tính tiền tự động)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cafe Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="demo-cafe.html" class="brand">
+        <span class="brand-mark" style="background: linear-gradient(135deg, #b45309, #2c1b18);" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          </svg>
+        </span>
+        <span>Phố Cà Phê &amp; Bakery</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a href="#thuc-don">Thực đơn</a>
+        <a href="#gio-hang-dat-ban">Giỏ hàng (<span id="cafe-cart-count">1</span>)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#gio-hang-dat-ban" class="btn btn-primary btn-sm">Thanh toán / Đặt bàn</a>
+        <button class="mobile-toggle" data-mobile-toggle aria-label="Mở menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cafe Hero -->
+  <section class="section-sm" style="background: radial-gradient(circle at 85% 15%, rgba(180, 83, 9, 0.14), transparent 45%), var(--bg-page);">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" style="color: var(--primary);">
+          <span class="hero-badge-dot" style="background: var(--primary);"></span>
+          <span>Rang xay tại xưởng • Nướng bánh mới mỗi sáng</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(30px, 4vw, 44px);">
+          Hương vị <span>Cà phê rang mộc</span> &amp; Bánh Pháp thủ công
+        </h1>
+        <p class="hero-desc">
+          Chọn món trực tiếp từ thực đơn bên dưới để tính tổng tiền tự động, đặt giao hàng trong 25 phút hoặc giữ bàn trước khi ghé quán.
+        </p>
+        <div class="hero-cta">
+          <a href="#thuc-don" class="btn btn-primary btn-lg">Chọn món ngay</a>
+          <a href="#gio-hang-dat-ban" class="btn btn-outline btn-lg">Đặt bàn trước</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 18px; background: #fff;">
+        <svg viewBox="0 0 440 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="440" height="250" rx="16" fill="#FDF8F3" />
+          <circle cx="135" cy="125" r="76" fill="#FEF3C7" />
+          <circle cx="315" cy="125" r="68" fill="#ECF5EF" />
+          <!-- Coffee Cup -->
+          <rect x="95" y="90" width="80" height="72" rx="14" fill="#3E2723" />
+          <path d="M175 104h14a14 14 0 0 1 0 28h-14" fill="none" stroke="#3E2723" stroke-width="8" />
+          <ellipse cx="135" cy="90" rx="40" ry="10" fill="#B45309" />
+          <path d="M120 62c0-10 10-12 10-22M142 64c0-10 10-12 10-22" stroke="#D97706" stroke-width="3" fill="none" stroke-linecap="round" />
+          <!-- Croissant -->
+          <path d="M268 142c14-28 74-28 88 0-12 14-76 14-88 0z" fill="#D97706" />
+          <path d="M286 122c14-14 38-14 52 0" stroke="#FEF3C7" stroke-width="3" fill="none" stroke-linecap="round" />
+          <text x="155" y="218" fill="#2F1E1A" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Combo Sáng Năng Lượng • 75.000đ</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu + Mini Cart Split -->
+  <section id="thuc-don" class="section-sm">
+    <div class="container">
+      <div class="filter-bar" style="justify-content: flex-start;">
+        <button type="button" class="filter-pill active" data-cafe-filter="all">Tất cả món</button>
+        <button type="button" class="filter-pill" data-cafe-filter="ca-phe">Cà phê</button>
+        <button type="button" class="filter-pill" data-cafe-filter="tra-banh">Trà &amp; Đá xay</button>
+        <button type="button" class="filter-pill" data-cafe-filter="banh-ngot">Bánh ngọt</button>
+      </div>
+
+      <div class="cafe-layout">
+        <!-- Menu Grid -->
+        <div class="grid-2">
+          <article class="card" data-cafe-category="ca-phe">
+            <span class="demo-tag">Cà phê • Best Seller</span>
+            <h3 class="card-title">Bạc Xỉu Kem Muối</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Cà phê phin đậm đà hòa quyện sữa đặc và lớp kem muối béo mặn nhẹ.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">45.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="c1" data-item-name="Bạc Xỉu Kem Muối" data-item-price="45000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="ca-phe">
+            <span class="demo-tag">Cà phê</span>
+            <h3 class="card-title">Cold Brew Cam Sả</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Ủ lạnh 18 giờ từ hạt Arabica Cầu Đất, thanh mát vị cam vàng và sả tươi.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">52.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="c2" data-item-name="Cold Brew Cam Sả" data-item-price="52000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="tra-banh">
+            <span class="demo-tag">Trà trái cây</span>
+            <h3 class="card-title">Trà Đào Cam Sả</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Trà ô long ủ nóng, đào ngâm giòn thơm kèm lát cam tươi giải nhiệt.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">48.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="c3" data-item-name="Trà Đào Cam Sả" data-item-price="48000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="tra-banh">
+            <span class="demo-tag">Đá xay / Matcha</span>
+            <h3 class="card-title">Matcha Latte Nhật Bản</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Bột Uji Matcha nguyên chất đánh bọt mịn cùng sữa tươi thanh trùng.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">55.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="c4" data-item-name="Matcha Latte Nhật Bản" data-item-price="55000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="banh-ngot">
+            <span class="demo-tag">Bánh nướng</span>
+            <h3 class="card-title">Croissant Bơ Pháp</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Vỏ bánh 27 lớp giòn rụm, thơm lừng bơ Elle &amp; Vire nướng mới mỗi giờ.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">38.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="c5" data-item-name="Croissant Bơ Pháp" data-item-price="38000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+
+          <article class="card" data-cafe-category="banh-ngot">
+            <span class="demo-tag">Bánh lạnh</span>
+            <h3 class="card-title">Tiramisu Espresso</h3>
+            <p class="card-desc" style="margin-bottom: 16px;">Kem phô mai Mascarpone mềm tan cùng bánh ladyfinger thấm vị Espresso.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <strong style="font-size:19px; color:var(--primary);">59.000đ</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="c6" data-item-name="Tiramisu Espresso" data-item-price="59000">+ Thêm vào đơn</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mini Cart & Order Form -->
+        <aside id="gio-hang-dat-ban" class="cart-panel">
+          <h3 style="font-size: 20px; margin-bottom: 4px;">Đơn hàng của bạn</h3>
+          <p style="font-size: 13.5px; color: var(--text-muted);">Tự động cộng tiền khi bạn thêm món</p>
+
+          <div id="cafe-cart-items" class="cart-items"></div>
+
+          <div class="cart-total-row">
+            <span>Tổng cộng</span>
+            <span id="cafe-cart-total" style="color: var(--primary);">45.000đ</span>
+          </div>
+
+          <form id="cafe-order-form" style="display:flex; flex-direction:column; gap:12px; margin-top: 8px;">
+            <div class="form-group">
+              <label for="cafe-name" class="form-label">Tên khách hàng *</label>
+              <input id="cafe-name" type="text" class="form-control" placeholder="Ví dụ: Trần Quốc Bảo" required />
+            </div>
+            <div class="form-group">
+              <label for="cafe-phone" class="form-label">Số điện thoại *</label>
+              <input id="cafe-phone" type="tel" class="form-control" placeholder="0912 345 678" required />
+            </div>
+            <div class="form-group">
+              <label for="cafe-mode" class="form-label">Hình thức</label>
+              <select id="cafe-mode" class="form-control">
+                <option value="Giao tận nơi (25 phút)">Giao tận nơi (25 phút)</option>
+                <option value="Đến quán lấy (Take-away)">Đến quán lấy (Take-away)</option>
+                <option value="Đặt bàn ngồi tại quán">Đặt bàn ngồi tại quán</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cafe-note" class="form-label">Địa chỉ / Ghi chú (ít đá, số người...)</label>
+              <input id="cafe-note" type="text" class="form-control" placeholder="Ít đường, hoặc bàn 4 người lúc 19h" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Xác nhận đặt món / đặt bàn</button>
+          </form>
+
+          <div id="cafe-confirm-banner" class="confirm-banner" role="status">
+            <h4>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Đã tiếp nhận đơn hàng!
+            </h4>
+            <p id="cafe-confirm-text" style="font-size: 14px; color: var(--text-main);"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span><strong>Phố Cà Phê &amp; Bakery</strong> — 45 Phan Xích Long, Phú Nhuận • 07:00 – 22:30</span>
+      <a href="index.html" style="color:#fff; font-weight:600;">Thiết kế bởi NovaWeb Studio &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

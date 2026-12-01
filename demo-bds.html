@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Cư Homes — Demo Website Bất Động Sản | NovaWeb Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-bds">
+
+  <!-- Return to NovaWeb Topbar -->
+  <div class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <a href="index.html" class="demo-back-link">
+        &larr; Quay lại NovaWeb Studio
+      </a>
+      <div class="demo-topbar-note">
+        <span>Mẫu Demo 03: <strong>An Cư Homes</strong> (Bộ lọc BĐS &amp; Đặt lịch xem nhà)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="demo-bds.html" class="brand">
+        <span class="brand-mark" style="background: linear-gradient(135deg, #0f4c81, #0f172a);" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </span>
+        <span>An Cư Homes</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a href="#danh-sach-bds">Giỏ hàng BĐS</a>
+        <a href="#dang-ky">Nhận bảng giá &amp; Xem nhà</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#dang-ky" class="btn btn-primary btn-sm">Đặt lịch xem nhà</a>
+        <button class="mobile-toggle" data-mobile-toggle aria-label="Mở menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="section-sm" style="background: radial-gradient(circle at 80% 20%, rgba(15, 76, 129, 0.12), transparent 45%), var(--bg-page);">
+    <div class="container">
+      <div style="max-width: 760px;">
+        <div class="hero-badge" style="color: var(--primary);">
+          <span class="hero-badge-dot" style="background: var(--accent);"></span>
+          <span>Pháp lý minh bạch • Hỗ trợ vay 70% lãi suất ưu đãi</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(30px, 4vw, 44px);">
+          Tìm kiếm <span>Không gian sống lý tưởng</span> tại TP.HCM
+        </h1>
+        <p class="hero-desc" style="margin-bottom: 0;">
+          Giỏ hàng độc quyền căn hộ cao cấp, nhà phố thương mại và biệt thự sân vườn. Sử dụng bộ lọc thông minh bên dưới để chọn nhanh sản phẩm phù hợp tài chính.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Listings -->
+  <section id="danh-sach-bds" class="section-sm">
+    <div class="container">
+      <!-- Filter Bar -->
+      <div class="bds-filter-box">
+        <div class="form-group">
+          <label for="bds-filter-area" class="form-label">Khu vực</label>
+          <select id="bds-filter-area" class="form-control">
+            <option value="all">Tất cả khu vực</option>
+            <option value="thu-duc">TP. Thủ Đức (Quận 2 cũ)</option>
+            <option value="quan-7">Quận 7 - Phú Mỹ Hưng</option>
+            <option value="binh-thanh">Quận Bình Thạnh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bds-filter-type" class="form-label">Loại hình</label>
+          <select id="bds-filter-type" class="form-control">
+            <option value="all">Tất cả loại hình</option>
+            <option value="can-ho">Căn hộ cao cấp</option>
+            <option value="nha-pho">Nhà phố / Shophouse</option>
+            <option value="biet-thu">Biệt thự sân vườn</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bds-filter-price" class="form-label">Khoảng giá</label>
+          <select id="bds-filter-price" class="form-control">
+            <option value="all">Mọi mức giá</option>
+            <option value="under4">Dưới 4 Tỷ</option>
+            <option value="4to8">Từ 4 Tỷ – 8 Tỷ</option>
+            <option value="over8">Trên 8 Tỷ</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" id="bds-filter-reset" class="btn btn-outline btn-block">Đặt lại bộ lọc</button>
+        </div>
+      </div>
+
+      <p style="margin-bottom: 20px; font-size: 14.5px; color: var(--text-muted);">
+        Đang hiển thị <strong id="bds-result-count" style="color: var(--text-main);">6</strong> sản phẩm phù hợp
+      </p>
+
+      <!-- Property Grid (6 sample properties) -->
+      <div class="grid-3">
+        <!-- 1 -->
+        <article class="card demo-card" data-bds-card data-area="thu-duc" data-type="can-ho" data-price="3.6">
+          <div class="demo-thumb" style="background: linear-gradient(135deg, #e0f2fe, #f1f5f9); height: 170px;">
+            <svg viewBox="0 0 240 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="20" width="52" height="86" rx="4" fill="#0F4C81" />
+              <rect x="100" y="34" width="46" height="72" rx="4" fill="#1E6091" />
+              <rect x="154" y="48" width="46" height="58" rx="4" fill="#D97706" />
+              <rect x="52" y="32" width="10" height="10" fill="#BAE6FD" /><rect x="70" y="32" width="10" height="10" fill="#BAE6FD" />
+              <rect x="52" y="52" width="10" height="10" fill="#BAE6FD" /><rect x="70" y="52" width="10" height="10" fill="#BAE6FD" />
+            </svg>
+          </div>
+          <div class="demo-body">
+            <span class="demo-tag">TP. Thủ Đức • Căn hộ</span>
+            <h3 class="card-title">The Horizon Thảo Điền 2PN</h3>
+            <div class="property-price">3.65 Tỷ</div>
+            <div class="property-meta">
+              <span>72 m²</span> • <span>2 PN, 2 WC</span> • <span>Sổ hồng sẵn</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-select-property="The Horizon Thảo Điền 2PN (3.65 Tỷ)">Nhận bảng giá &amp; Xem nhà</button>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card demo-card" data-bds-card data-area="quan-7" data-type="can-ho" data-price="4.9">
+          <div class="demo-thumb" style="background: linear-gradient(135deg, #e2e8f0, #dbeafe); height: 170px;">
+            <svg viewBox="0 0 240 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="55" y="16" width="60" height="90" rx="6" fill="#0F172A" />
+              <rect x="125" y="28" width="60" height="78" rx="6" fill="#0F4C81" />
+              <rect x="70" y="32" width="30" height="8" rx="2" fill="#38BDF8" />
+              <rect x="70" y="50" width="30" height="8" rx="2" fill="#38BDF8" />
+              <rect x="140" y="44" width="30" height="8" rx="2" fill="#FBBF24" />
+            </svg>
+          </div>
+          <div class="demo-body">
+            <span class="demo-tag">Quận 7 • Căn hộ</span>
+            <h3 class="card-title">Midtown Phú Mỹ Hưng 3PN</h3>
+            <div class="property-price">4.90 Tỷ</div>
+            <div class="property-meta">
+              <span>98 m²</span> • <span>3 PN, 2 WC</span> • <span>View sông</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-select-property="Midtown Phú Mỹ Hưng 3PN (4.90 Tỷ)">Nhận bảng giá &amp; Xem nhà</button>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card demo-card" data-bds-card data-area="binh-thanh" data-type="can-ho" data-price="3.2">
+          <div class="demo-thumb" style="background: linear-gradient(135deg, #fef3c7, #f1f5f9); height: 170px;">
+            <svg viewBox="0 0 240 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="75" y="18" width="90" height="88" rx="8" fill="#0F4C81" />
+              <rect x="90" y="34" width="24" height="16" rx="2" fill="#E0F2FE" />
+              <rect x="126" y="34" width="24" height="16" rx="2" fill="#E0F2FE" />
+              <rect x="90" y="60" width="24" height="16" rx="2" fill="#FDE68A" />
+              <rect x="126" y="60" width="24" height="16" rx="2" fill="#E0F2FE" />
+            </svg>
+          </div>
+          <div class="demo-body">
+            <span class="demo-tag">Bình Thạnh • Căn hộ</span>
+            <h3 class="card-title">Pearl Riverview 1PN+</h3>
+            <div class="property-price">3.20 Tỷ</div>
+            <div class="property-meta">
+              <span>56 m²</span> • <span>1 PN+, 1 WC</span> • <span>Full nội thất</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-select-property="Pearl Riverview 1PN+ (3.20 Tỷ)">Nhận bảng giá &amp; Xem nhà</button>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card demo-card" data-bds-card data-area="thu-duc" data-type="nha-pho" data-price="7.5">
+          <div class="demo-thumb" style="background: linear-gradient(135deg, #e0f2fe, #fef3c7); height: 170px;">
+            <svg viewBox="0 0 240 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 56L120 18l70 38v50H50z" fill="#0F4C81" />
+              <rect x="102" y="72" width="36" height="34" rx="3" fill="#D97706" />
+              <rect x="68" y="66" width="22" height="18" rx="2" fill="#BAE6FD" />
+              <rect x="150" y="66" width="22" height="18" rx="2" fill="#BAE6FD" />
+            </svg>
+          </div>
+          <div class="demo-body">
+            <span class="demo-tag">TP. Thủ Đức • Nhà phố</span>
+            <h3 class="card-title">Shophouse Global City</h3>
+            <div class="property-price">7.50 Tỷ</div>
+            <div class="property-meta">
+              <span>5x18 m</span> • <span>1 Trệt 3 Lầu</span> • <span>Mặt tiền 16m</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-select-property="Shophouse Global City (7.50 Tỷ)">Nhận bảng giá &amp; Xem nhà</button>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card demo-card" data-bds-card data-area="binh-thanh" data-type="nha-pho" data-price="6.8">
+          <div class="demo-thumb" style="background: linear-gradient(135deg, #f1f5f9, #e2e8f0); height: 170px;">
+            <svg viewBox="0 0 240 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="65" y="26" width="110" height="80" rx="4" fill="#1E293B" />
+              <rect x="65" y="26" width="110" height="12" fill="#D97706" />
+              <rect x="82" y="50" width="30" height="22" fill="#93C5FD" />
+              <rect x="128" y="50" width="30" height="22" fill="#93C5FD" />
+              <rect x="105" y="80" width="30" height="26" fill="#F59E0B" />
+            </svg>
+          </div>
+          <div class="demo-body">
+            <span class="demo-tag">Bình Thạnh • Nhà phố</span>
+            <h3 class="card-title">Nhà Phố Phan Xích Long</h3>
+            <div class="property-price">6.80 Tỷ</div>
+            <div class="property-meta">
+              <span>4.2x15 m</span> • <span>Hẻm xe hơi</span> • <span>4 Phòng ngủ</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-select-property="Nhà Phố Phan Xích Long (6.80 Tỷ)">Nhận bảng giá &amp; Xem nhà</button>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card demo-card" data-bds-card data-area="quan-7" data-type="biet-thu" data-price="14.5">
+          <div class="demo-thumb" style="background: linear-gradient(135deg, #ecfdf5, #e0f2fe); height: 170px;">
+            <svg viewBox="0 0 240 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 60L120 22l80 38v46H40z" fill="#0F4C81" />
+              <rect x="18" y="96" width="204" height="12" rx="4" fill="#10B981" />
+              <rect x="85" y="64" width="70" height="32" rx="3" fill="#E0F2FE" />
+              <circle cx="48" cy="84" r="14" fill="#059669" />
+            </svg>
+          </div>
+          <div class="demo-body">
+            <span class="demo-tag">Quận 7 • Biệt thự</span>
+            <h3 class="card-title">Biệt Thự Sân Vườn Chateau</h3>
+            <div class="property-price">14.50 Tỷ</div>
+            <div class="property-meta">
+              <span>240 m²</span> • <span>5 PN, Hồ bơi</span> • <span>An ninh 24/7</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-select-property="Biệt Thự Sân Vườn Chateau (14.50 Tỷ)">Nhận bảng giá &amp; Xem nhà</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="bds-empty-state" class="card" style="display:none; text-align:center; margin-top:20px;">
+        <h3 style="margin-bottom:8px;">Không tìm thấy sản phẩm khớp bộ lọc</h3>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Bạn hãy thử mở rộng khoảng giá hoặc chọn "Tất cả khu vực" nhé.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form -->
+  <section id="dang-ky" class="section" style="background: var(--bg-muted);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Tư vấn chuyên sâu</span>
+        <h2 class="section-title">Nhận bảng giá PDF &amp; Đặt lịch xem nhà thực tế</h2>
+        <p class="section-subtitle">Chuyên viên An Cư Homes sẽ gửi mặt bằng chi tiết, bảng tính dòng tiền trả góp và sắp xếp xe đưa đón xem dự án.</p>
+      </div>
+
+      <div class="form-wrapper" style="max-width: 740px; margin: 0 auto;">
+        <form id="bds-inquiry-form" class="form-grid">
+          <div class="form-group">
+            <label for="bds-name" class="form-label">Họ và tên *</label>
+            <input id="bds-name" type="text" class="form-control" placeholder="Ví dụ: Phạm Hoàng Nam" required />
+          </div>
+          <div class="form-group">
+            <label for="bds-phone" class="form-label">Số điện thoại / Zalo *</label>
+            <input id="bds-phone" type="tel" class="form-control" placeholder="0903 777 888" required />
+          </div>
+          <div class="form-group full">
+            <label for="bds-project" class="form-label">Sản phẩm / Dự án quan tâm</label>
+            <input id="bds-project" type="text" class="form-control" placeholder="Ví dụ: The Horizon Thảo Điền 2PN" />
+          </div>
+          <div class="form-group full">
+            <label for="bds-date" class="form-label">Ngày dự kiến đi xem nhà (tùy chọn)</label>
+            <input id="bds-date" type="date" class="form-control" />
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Gửi yêu cầu nhận bảng giá &amp; lịch xem</button>
+          </div>
+        </form>
+
+        <div id="bds-confirm-banner" class="confirm-banner" role="status">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Đăng ký thành công!
+          </h4>
+          <p id="bds-confirm-text" style="font-size: 14.5px; color: var(--text-main);"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span><strong>An Cư Homes</strong> — Sàn Giao Dịch BĐS Uy Tín TP.HCM</span>
+      <a href="index.html" style="color:#fff; font-weight:600;">Thiết kế bởi NovaWeb Studio &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
